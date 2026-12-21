@@ -1,5 +1,6 @@
 ---
 title: My Education
 category: Life Challenge
-order: 3
+order: 2
+photo: ../../assets/story-education.jpg
 ---

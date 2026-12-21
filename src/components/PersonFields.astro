@@ -1,7 +1,9 @@
 ---
 import Field from './Field.astro';
+interface Props { heading: string }
 ---
-<Field label="First name" name="first-name" autocomplete="given-name" required />
-<Field label="Last name" name="last-name" autocomplete="family-name" required />
-<Field label="Email address" name="email" type="email" autocomplete="email" required />
-<Field label="Phone number" name="phone" type="tel" autocomplete="tel" />
+<h2 class="form-heading">{Astro.props.heading}</h2>
+<Field label="First Name" name="first-name" placeholder="Enter first name" autocomplete="given-name" required />
+<Field label="Last Name" name="last-name" placeholder="Enter last name" autocomplete="family-name" required />
+<Field label="Email Address" name="email" type="email" placeholder="Enter email address" autocomplete="email" required />
+<Field label="Phone Number" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" />

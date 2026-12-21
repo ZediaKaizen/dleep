@@ -14,7 +14,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await page.goto('/');
     expect(await overflow(page)).toBeLessThanOrEqual(0);
     expect((await axe(page)).violations).toEqual([]);
-    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Larger text' }).click();
+    for (let i = 0; i < 3; i++) await page.locator('header').getByRole('button', { name: 'Larger text' }).click();
     expect(await rootSize(page)).toBe(24);
     expect(await overflow(page)).toBeLessThanOrEqual(0);
   });
@@ -22,21 +22,29 @@ for (const width of [320, 375, 768, 1024, 1440]) {
 
 test('high contrast passes axe and both settings survive a new page', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('switch', { name: 'High contrast' }).click();
-  await page.getByRole('button', { name: 'Larger text' }).click();
+  await page.locator('header').getByRole('switch', { name: 'High contrast' }).click();
+  await page.locator('header').getByRole('button', { name: 'Larger text' }).click();
   expect((await axe(page)).violations).toEqual([]);
   await page.goto('/about');
-  await expect(page.getByRole('switch', { name: 'High contrast' })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('header').getByRole('switch', { name: 'High contrast' })).toHaveAttribute('aria-checked', 'true');
   expect(await rootSize(page)).toBe(18);
-  await page.getByRole('button', { name: 'Smaller text' }).click();
+  await page.locator('header').getByRole('button', { name: 'Smaller text' }).click();
   expect(await rootSize(page)).toBe(16);
+});
+
+test('the footer tools work and stay in step with the header', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('footer').getByRole('switch', { name: 'High contrast' }).click();
+  await expect(page.locator('header').getByRole('switch', { name: 'High contrast' })).toBeChecked();
+  await page.locator('footer').getByRole('button', { name: 'Larger text' }).click();
+  expect(await rootSize(page)).toBe(18);
 });
 
 test('corrupt saved settings fall back to defaults', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('dleep-tools', '{"size":99,"contrast":'));
   await page.goto('/');
   expect(await rootSize(page)).toBe(16);
-  await page.getByRole('button', { name: 'Larger text' }).click();
+  await page.locator('header').getByRole('button', { name: 'Larger text' }).click();
   expect(await rootSize(page)).toBe(18);
 });
 
@@ -44,7 +52,7 @@ test('tools still work when storage is blocked', async ({ page }) => {
   await page.addInitScript(() =>
     Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
   await page.goto('/');
-  await page.getByRole('button', { name: 'Larger text' }).click();
+  await page.locator('header').getByRole('button', { name: 'Larger text' }).click();
   expect(await rootSize(page)).toBe(18);
 });
 
@@ -90,19 +98,20 @@ test('read aloud speaks the page and can be stopped', async ({ page }) => {
     });
   });
   await page.goto('/');
-  const button = page.getByRole('button', { name: 'Read aloud' });
+  const button = page.locator('header').getByRole('switch', { name: 'read this page aloud' });
   await button.click();
   expect(await page.evaluate(() => (window as any).spoken.join(' '))).toContain('Empowering a Barrier-Free Nigeria.');
-  await page.getByRole('button', { name: 'Stop reading' }).click();
-  await expect(button).toBeVisible();
+  await expect(button).toBeChecked();
+  await button.click();
+  await expect(button).not.toBeChecked();
   expect(await page.evaluate(() => (window as any).cancelled)).toBeGreaterThan(0);
 });
 
 test('read aloud is hidden without speech support', async ({ page }) => {
   await page.addInitScript(() => { delete (window as any).speechSynthesis; delete (Window.prototype as any).speechSynthesis; });
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Larger text' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Read aloud' })).toBeHidden();
+  await expect(page.locator('header').getByRole('button', { name: 'Larger text' })).toBeVisible();
+  await expect(page.locator('header').getByRole('switch', { name: 'read this page aloud' })).toBeHidden();
 });
 
 test('newsletter says plainly that nothing was sent yet', async ({ page }) => {

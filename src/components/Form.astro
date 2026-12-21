@@ -1,17 +1,16 @@
 ---
 interface Props {
   id: string;
-  title: string;
+  label: string;
   submit: string;
 }
-const { id, title, submit } = Astro.props;
+const { id, label, submit } = Astro.props;
 ---
-<form class="form" id={id} aria-labelledby={`${id}-title`} data-form novalidate>
-  <h2 id={`${id}-title`}>{title}</h2>
+<form class="form" id={id} aria-label={label} data-form novalidate>
   <noscript><p>This form needs JavaScript, which is turned off in your browser.</p></noscript>
   <fieldset disabled>
     <div class="fields"><slot /></div>
-    <button class="button" type="submit">{submit}</button>
+    <p class="form-end"><button class="button" type="submit">{submit}</button></p>
   </fieldset>
   <p role="status"></p>
 </form>

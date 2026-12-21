@@ -1,10 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Form from '../components/Form.astro';
 import Field from '../components/Field.astro';
 import PersonFields from '../components/PersonFields.astro';
+import background from '../assets/contact-background.jpg';
 import hero from '../assets/contact-hero.png';
+import map from '../assets/contact-map.jpg';
 import { site } from '../data/site';
 const { phone, email, address } = site.contact;
 ---
@@ -13,19 +16,24 @@ const { phone, email, address } = site.contact;
     eyebrow="Contact Us"
     title="We’re here to listen, support, and respond."
     lead="Reach out to us using the form or any of the contact options below."
+    background={background}
     photo={{ src: hero, alt: 'A smiling man in glasses with both hands open in welcome', cutout: true }}
+    height={555}
+    top={100}
+    leadWidth={585}
   />
-  <section class="wrap section" aria-label="Contact details">
-    <ul class="panels panels-3">
-      <li><h2 class="h3">Phone</h2><p>{phone ? <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> : 'To be confirmed'}</p></li>
-      <li><h2 class="h3">Email</h2><p>{email ? <a href={`mailto:${email}`}>{email}</a> : 'To be confirmed'}</p></li>
-      <li><h2 class="h3">Visit Us</h2><p>{address}</p></li>
+  <section class="wrap section contact-details" aria-label="Contact details">
+    <ul class="contact-cards">
+      <li><h2>Phone</h2><p>{phone ? <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> : 'To be confirmed'}</p></li>
+      <li><h2>Email</h2><p>{email ? <a href={`mailto:${email}`}>{email}</a> : 'To be confirmed'}</p></li>
+      <li><h2>Visit Us</h2><p>{address}</p></li>
     </ul>
   </section>
-  <section class="wrap">
-    <Form id="contact-form" title="Send us a message" submit="Send message">
-      <PersonFields />
-      <Field label="Message" name="message" type="textarea" required wide />
+  <section class="wrap section form-section">
+    <Form id="contact-form" label="Contact us" submit="Send message">
+      <PersonFields heading="Contact us" />
+      <Field label="Message" name="message" placeholder="Drop your message" type="textarea" required wide />
     </Form>
   </section>
+  <Image src={map} alt="" class="map" />
 </Base>
