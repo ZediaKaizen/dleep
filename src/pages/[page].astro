@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { holdingPages } from '../data/site';
+
+export function getStaticPaths() {
+  return holdingPages.map(({ slug, title }) => ({ params: { page: slug }, props: { title } }));
+}
+const { title } = Astro.props;
+---
+<Base title={title}>
+  <section class="wrap section">
+    <h1>{title}</h1>
+    <p class="lead">This page is being built.</p>
+    <p><a class="button" href="/">Back to Home</a></p>
+  </section>
+</Base>

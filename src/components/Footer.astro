@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+const { phone, email, address } = site.contact;
+---
+<footer>
+  <div class="wrap">
+    <form class="newsletter" data-newsletter>
+      <h2>Subscribe To Our Newsletter</h2>
+      <fieldset disabled>
+        <legend class="visually-hidden">Newsletter sign-up</legend>
+        <label for="newsletter-email">Email address</label>
+        <div class="field-row">
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" required />
+          <button class="button" type="submit">Subscribe</button>
+        </div>
+      </fieldset>
+      <p role="status"></p>
+    </form>
+    <div class="footer-columns">
+      <section>
+        <h2>Get In Touch</h2>
+        <ul>
+          <li>Phone: {phone ? <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> : 'to be confirmed'}</li>
+          <li>Email: {email ? <a href={`mailto:${email}`}>{email}</a> : 'to be confirmed'}</li>
+          <li>{address}</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Upcoming Events</h2>
+        <p>No dates have been announced yet.</p>
+        <p><a href="/get-involved">See how to get involved</a></p>
+      </section>
+      <section>
+        <h2>Accessibility</h2>
+        <p>Change the text size, turn on high contrast or have the page read aloud.</p>
+        <p><a href="#accessibility-tools">Go to accessibility tools</a></p>
+      </section>
+    </div>
+  </div>
+  <div class="small-print">
+    <div class="wrap">
+      <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <p><a href="/terms">Terms and Conditions</a> <a href="/privacy">Privacy Policy</a></p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** Leave out until the real photo is supplied. */
+  src?: ImageMetadata;
+  /** What the photo shows. */
+  alt: string;
+  class?: string;
+}
+const { src, alt, class: className } = Astro.props;
+---
+{src
+  ? <Image src={src} alt={alt} class:list={['photo', className]} />
+  : <div class:list={['photo', 'photo-empty', className]} aria-hidden="true"><span>Photo to come: {alt}</span></div>}
