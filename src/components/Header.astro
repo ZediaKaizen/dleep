@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { menu, site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header>
+  <div class="tools-bar">
+    <div class="wrap tools-row">
+      <div class="tools" id="accessibility-tools" role="group" aria-label="Accessibility tools" tabindex="-1">
+        <span class="tool">
+          <span aria-hidden="true">Text size</span>
+          <button type="button" class="size" data-smaller aria-label="A- Smaller text">A-</button>
+          <button type="button" class="size" data-larger aria-label="A+ Larger text">A+</button>
+          <span class="visually-hidden" aria-live="polite" data-size-status></span>
+        </span>
+        <button type="button" class="tool switch" role="switch" aria-checked="false" data-contrast-switch>
+          High contrast <i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="tool" data-read-aloud hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" /></svg>
+          <span>Read aloud</span>
+        </button>
+      </div>
+      <div class="actions">
+        <a class="join" href="/get-involved">Join</a>
+        <a class="button" href="/donate">Donate</a>
+      </div>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <div class="wrap menu-row">
+      <a class="logo" href="/"><Image src={logo} alt={`${site.name} home`} loading="eager" /></a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="main-menu" data-menu-button>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        Menu
+      </button>
+      <nav id="main-menu" aria-label="Main">
+        <ul>
+          {menu.map(({ href, label }) => (
+            <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
