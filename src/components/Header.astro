@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 import { menu, site } from '../data/site';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
@@ -28,7 +30,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </div>
   <div class="menu-bar">
     <div class="wrap menu-row">
-      <a class="wordmark" href="/" aria-label={`${site.name} home`}>{site.name}</a>
+      <a class="logo" href="/"><Image src={logo} alt={`${site.name} home`} loading="eager" /></a>
       <button type="button" class="menu-button" aria-expanded="false" aria-controls="main-menu" data-menu-button>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         Menu

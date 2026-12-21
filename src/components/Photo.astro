@@ -7,10 +7,12 @@ interface Props {
   src?: ImageMetadata;
   /** What the photo shows. */
   alt: string;
+  /** Load straight away; use for the photo at the top of a page. */
+  eager?: boolean;
   class?: string;
 }
-const { src, alt, class: className } = Astro.props;
+const { src, alt, eager = false, class: className } = Astro.props;
 ---
 {src
-  ? <Image src={src} alt={alt} class:list={['photo', className]} />
+  ? <Image src={src} alt={alt} widths={[400, 800, src.width]} sizes="(min-width: 56em) 38rem, 90vw" loading={eager ? 'eager' : 'lazy'} class:list={['photo', className]} />
   : <div class:list={['photo', 'photo-empty', className]} aria-hidden="true"><span>Photo to come: {alt}</span></div>}

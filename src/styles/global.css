@@ -2,7 +2,6 @@
   --ink: #1e2433;
   --page: #fff;
   --green: #336821;
-  --light-green: #86be73;
   --blue: #2f7790;
   --blue-dark: #245d71;
   --on-blue: #fff;
@@ -18,7 +17,6 @@
   --ink: #fff;
   --page: #000;
   --green: #ffe94a;
-  --light-green: #000;
   --blue: #ffe94a;
   --blue-dark: #fff;
   --on-blue: #000;
@@ -98,7 +96,9 @@ main:focus, .tools:focus { outline: none; }
 
 .menu-bar { border-block: 1px solid var(--line); }
 .menu-row { justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1rem; }
-.wordmark { font-size: 2rem; font-weight: 700; color: var(--green); text-decoration: none; }
+/* The logo has dark parts, so it keeps a white background in high contrast. */
+.logo { padding: 0.25rem 0.5rem; background: #fff; border-radius: 6px; }
+.logo img { display: block; width: auto; height: 4.5rem; }
 #main-menu ul { display: flex; flex-wrap: wrap; gap: 0.25rem 2.5rem; }
 #main-menu a { display: block; padding-block: 0.6rem; font-size: 1.25rem; text-decoration: none; border-bottom: 2px solid transparent; }
 #main-menu a:hover { border-color: currentColor; }
@@ -114,7 +114,8 @@ main:focus, .tools:focus { outline: none; }
   #main-menu ul { flex-direction: column; }
 }
 
-.photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 1rem; }
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: right center; border-radius: 1rem; }
+.photo-cutout { aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 .photo-empty {
   display: grid; place-items: center; padding: 1.5rem; text-align: center; font-size: 1rem;
   background: var(--tint); color: var(--ink); border: 2px dashed var(--blue);
@@ -126,11 +127,6 @@ main:focus, .tools:focus { outline: none; }
 .hero { padding-block: clamp(2rem, 5vw, 4rem); }
 .hero > :first-child > * + *, .split > div > * + * { margin-top: 1.25rem; }
 .hero .button-row { padding-top: 0.75rem; }
-.hero-art { position: relative; padding: 1.5rem; isolation: isolate; }
-.hero-art::before, .hero-art::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; background: var(--light-green); }
-.hero-art::before { width: 48%; aspect-ratio: 1; left: 4%; top: 0; }
-.hero-art::after { width: 38%; aspect-ratio: 1; left: 22%; bottom: 0; }
-.hero-art .photo { border-radius: 58% 42% 30% 70% / 46% 38% 62% 54%; }
 
 .figures {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 2rem 1.5rem;
