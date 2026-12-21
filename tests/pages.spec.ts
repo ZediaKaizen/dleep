@@ -26,10 +26,11 @@ for (const path of pages) {
     expect(await violations(page)).toEqual([]);
   });
 
-  test(`${path} has only working links`, async ({ page, request }) => {
+  test(`${path} has only working links within the site`, async ({ page, request }) => {
     await page.goto(path);
     const hrefs = await page.locator('main a').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))]);
     for (const href of hrefs) {
+      if (/^https?:/.test(href)) continue;
       if (href.startsWith('#')) await expect(page.locator(href), href).toHaveCount(1);
       else expect((await request.get(href)).status(), href).toBe(200);
     }
@@ -63,6 +64,11 @@ test('the donation form takes one amount and says nothing was charged', async ({
   await expect(page.getByRole('radio', { name: '10,000' })).not.toBeChecked();
   await page.getByRole('button', { name: 'Submit donation' }).click();
   await expect(page.locator('main').getByRole('status')).toContainText('Nothing was charged');
+});
+
+test('the contact map points to Awka', async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.getByTitle('Map of Awka, Anambra State, Nigeria')).toHaveAttribute('src', /google\.com\/maps\?q=Awka.*output=embed/);
 });
 
 test('a complete form says plainly that nothing was sent', async ({ page }) => {

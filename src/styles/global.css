@@ -420,7 +420,9 @@ main > :last-child { margin-bottom: var(--gap); }
 .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.0625rem; }
 .contact-cards li { display: grid; align-content: center; gap: 1rem; min-height: 6rem; padding: 1.25rem; background: var(--contact); border-radius: 0.5rem; box-shadow: var(--shadow); font-size: var(--text); line-height: 1; font-weight: 700; }
 .contact-cards h2 { font-size: max(1em, 1.1875rem); line-height: 1.1; color: var(--green); -webkit-text-stroke: 0.0572em; }
-.map { display: block; width: 100%; height: clamp(12rem, 41.7vw, 37.5rem); margin-top: var(--gap); object-fit: cover; }
+.map { margin-top: var(--gap); }
+.map iframe { display: block; width: 100%; height: clamp(20rem, 41.7vw, 37.5rem); border: 0; background: var(--soft); }
+.map p { margin-top: 1rem; font-size: 1.25rem; }
 @media (min-width: 87.5em) {
   .contact-details { margin-top: 5rem; }
   .contact-cards li { min-height: 13.75rem; padding: 3.4375rem; }
