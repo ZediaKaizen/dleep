@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Projects Dleep is running to support communities in Nigeria.">
+  <PageHero
+    eyebrow="Our Projects"
+    title="Explore Initiatives and Programs"
+    lead="We are implementing projects to support communities and create meaningful impact."
+  />
+  <section class="wrap section" aria-labelledby="project-list">
+    <h2 id="project-list" class="visually-hidden">Project list</h2>
+    <ul class="panels photo-panels">
+      {projects.map(({ data }) => (
+        <li>
+          <Photo alt={data.title} />
+          <h3>{data.title}</h3>
+          <p>{data.summary}</p>
+          <p><strong>Location:</strong> {data.location}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

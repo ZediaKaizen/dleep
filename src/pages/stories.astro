@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Form from '../components/Form.astro';
+import Field from '../components/Field.astro';
+import PersonFields from '../components/PersonFields.astro';
+import hero from '../assets/stories-hero.jpg';
+const stories = (await getCollection('stories')).sort((a, b) => a.data.order - b.data.order);
+const categories = [...new Set(stories.map(({ data }) => data.category)), 'Other'];
+---
+<Base title="Stories" description="Stories from people with disabilities in Nigeria, and a form to share yours.">
+  <PageHero
+    eyebrow="Success Stories"
+    title="Let’s Share Stories Together"
+    lead="Whether you volunteer, partner, or join our campaigns, your contribution helps build inclusive communities."
+    photo={{ src: hero, alt: 'A young woman in a denim jacket smiles as she sits in her wheelchair on a garden path' }}
+  >
+    <p class="button-row"><a class="button" href="#story-form">Add my story</a></p>
+  </PageHero>
+
+  <section class="wrap section" aria-labelledby="story-list">
+    <h2 id="story-list">Stories</h2>
+    <ul class="panels panels-3">
+      {stories.map(({ data }) => <li><h3>{data.title}</h3><p>{data.category}</p><p>Full story to come.</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <Form id="story-form" title="Share your story" submit="Submit story">
+      <PersonFields />
+      <Field label="Story title" name="story-title" required />
+      <Field label="Story category" name="story-category" type="select" options={categories} required />
+      <Field label="Your story" name="story" type="textarea" required wide />
+      <Field label="Photo" name="photo" type="file" accept="image/*" hint="Only send a photo if everyone in it has agreed." wide />
+      <div class="field wide">
+        <label class="tick-box"><input type="checkbox" name="consent" required aria-describedby="consent-error" /> <span>Dleep may contact me about this story. It will not be published until someone at Dleep has read it and I have agreed.</span></label>
+        <p class="error" id="consent-error" data-error-for="consent"></p>
+      </div>
+    </Form>
+  </section>
+</Base>

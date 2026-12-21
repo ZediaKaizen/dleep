@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Form from '../components/Form.astro';
+import Field from '../components/Field.astro';
+import PersonFields from '../components/PersonFields.astro';
+import hero from '../assets/contact-hero.png';
+import { site } from '../data/site';
+const { phone, email, address } = site.contact;
+---
+<Base title="Contact Us" description="Contact Dleep by phone, email or message form.">
+  <PageHero
+    eyebrow="Contact Us"
+    title="We’re here to listen, support, and respond."
+    lead="Reach out to us using the form or any of the contact options below."
+    photo={{ src: hero, alt: 'A smiling man in glasses with both hands open in welcome', cutout: true }}
+  />
+  <section class="wrap section" aria-label="Contact details">
+    <ul class="panels panels-3">
+      <li><h2 class="h3">Phone</h2><p>{phone ? <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> : 'To be confirmed'}</p></li>
+      <li><h2 class="h3">Email</h2><p>{email ? <a href={`mailto:${email}`}>{email}</a> : 'To be confirmed'}</p></li>
+      <li><h2 class="h3">Visit Us</h2><p>{address}</p></li>
+    </ul>
+  </section>
+  <section class="wrap">
+    <Form id="contact-form" title="Send us a message" submit="Send message">
+      <PersonFields />
+      <Field label="Message" name="message" type="textarea" required wide />
+    </Form>
+  </section>
+</Base>

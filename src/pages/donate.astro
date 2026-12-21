@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import jar from '../assets/donate-jar.png';
+import { site } from '../data/site';
+const { bank } = site;
+const achieves = [
+  'Legal advocacy for disability rights',
+  'Community empowerment programs',
+  'Accessibility education and policy engagement',
+  'Support for vulnerable individuals',
+];
+---
+<Base title="Donate" description="How your donation supports disability rights in Nigeria, and how to give.">
+  <PageHero
+    eyebrow="Donate"
+    title="Donate to Create Lasting Change"
+    lead="Your support empowers inclusive solutions and protects rights across Nigeria."
+  />
+
+  <section class="wrap section">
+    <div class="call">
+      <h2>How To Give</h2>
+      {bank.accountNumber ? (
+        <dl class="bank">
+          <div><dt>Bank</dt><dd>{bank.name}</dd></div>
+          <div><dt>Account name</dt><dd>{bank.accountName}</dd></div>
+          <div><dt>Account number</dt><dd>{bank.accountNumber}</dd></div>
+        </dl>
+      ) : <p>Online donations are not open yet. Contact us if you would like to give now.</p>}
+      <p><a class="button" href="/contact">Contact us<span class="visually-hidden"> about giving</span></a></p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Why Your Donation Matters</h2>
+    <p class="lead">In Nigeria, millions face barriers to access, dignity, and opportunity. Your donation helps remove these barriers by funding inclusive programs, advocacy, and direct support.</p>
+  </section>
+
+  <section class="wrap section split">
+    <div>
+      <h2>What Your Support Achieves</h2>
+      <ul class="ticks">{achieves.map((item) => <li>{item}</li>)}</ul>
+    </div>
+    <Photo src={jar} alt="A glass jar of coins with a handwritten label that says Charity" class="photo-small" />
+  </section>
+</Base>

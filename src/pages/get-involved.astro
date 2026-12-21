@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Form from '../components/Form.astro';
+import Field from '../components/Field.astro';
+import PersonFields from '../components/PersonFields.astro';
+import { availability, interests, skills, ways } from '../data/get-involved';
+
+const today = new Date(new Date().toDateString());
+const when = (date?: Date) => date?.getTime() ?? Infinity;
+const events = (await getCollection('events', ({ data }) => !data.date || data.date >= today))
+  .sort((a, b) => (when(a.data.date) === when(b.data.date) ? 0 : when(a.data.date) - when(b.data.date)));
+const showDate = new Intl.DateTimeFormat('en-NG', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base title="Get Involved" description="Volunteer, partner, sponsor or join an event with Dleep.">
+  <PageHero
+    eyebrow="Get Involved"
+    title="Create Impact Together"
+    lead="Join us in creating impact. Your time, partnership or support can transform lives."
+  >
+    <p class="button-row">
+      <a class="button" href="/donate">Donate</a>
+      <a class="button button-outline" href="/contact">Contact us</a>
+    </p>
+  </PageHero>
+
+  <section class="wrap section">
+    <p class="eyebrow">Join Us</p>
+    <h2>Ways To Be Part Of Us</h2>
+    <ul class="panels">
+      {ways.map(({ title, text, action, href }) => (
+        <li><h3>{title}</h3><p>{text}</p><p><a class="button" href={href}>{action}</a></p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" id="events">
+    <h2>Upcoming Events</h2>
+    {events.length ? (
+      <ul class="panels">
+        {events.map(({ data }) => (
+          <li>
+            <h3>{data.title}</h3>
+            <p>{data.date ? <time datetime={data.date.toISOString().slice(0, 10)}>{showDate.format(data.date)}</time> : 'Date to be confirmed'}</p>
+            <p><a class="button" href="/contact">Register<span class="visually-hidden"> for {data.title}</span></a></p>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="lead">No dates have been announced yet.</p>}
+  </section>
+
+  <section class="wrap" id="volunteer">
+    <Form id="volunteer-form" title="Volunteer with us" submit="Submit application">
+      <PersonFields />
+      <Field label="Availability" name="availability" type="select" options={availability} required />
+      <Field label="Volunteer interest" name="interest" type="select" options={interests} required />
+      <fieldset class="field wide">
+        <legend>Skills and experience <span class="optional">(optional)</span></legend>
+        <div class="tick-boxes">
+          {skills.map((skill) => <label class="tick-box"><input type="checkbox" name="skills" value={skill} /> <span>{skill}</span></label>)}
+        </div>
+      </fieldset>
+    </Form>
+  </section>
+</Base>

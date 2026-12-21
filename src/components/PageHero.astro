@@ -1,0 +1,23 @@
+---
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  photo?: { src: ImageMetadata; alt: string; cutout?: boolean };
+}
+const { eyebrow, title, lead, photo } = Astro.props;
+---
+<div class="page-hero">
+  <section class:list={['wrap', 'hero', { 'hero-text': !photo }]}>
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+    </div>
+    {photo && <Photo src={photo.src} alt={photo.alt} eager class={photo.cutout ? 'photo-cutout' : undefined} />}
+  </section>
+</div>
