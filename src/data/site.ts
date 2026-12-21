@@ -14,7 +14,7 @@ export const menu = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
   { href: '/programs', label: 'Programs' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Project' },
   { href: '/stories', label: 'Stories' },
   { href: '/contact', label: 'Contact Us' },
 ];

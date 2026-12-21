@@ -1,48 +1,99 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
-import jar from '../assets/donate-jar.png';
+import Ticks from '../components/Ticks.astro';
+import background from '../assets/donate-background.jpg';
+import jar from '../assets/donate-jar.jpg';
 import { site } from '../data/site';
 const { bank } = site;
+const amounts = [5000, 10000, 20000, 30000];
 const achieves = [
   'Legal advocacy for disability rights',
   'Community empowerment programs',
-  'Accessibility education and policy engagement',
-  'Support for vulnerable individuals',
+  'Accessibility education & policy engagement',
+  'Support for vulnerable individuals education & policy engagement',
 ];
 ---
 <Base title="Donate" description="How your donation supports disability rights in Nigeria, and how to give.">
-  <PageHero
-    eyebrow="Donate"
-    title="Donate to Create Lasting Change"
-    lead="Your support empowers inclusive solutions and protects rights across Nigeria."
-  />
+  <section class="page-hero flush donate-hero">
+    <Image src={background} alt="" loading="eager" class="backdrop" />
+    <div class="wrap"><div class="donate-frame">
+      <form class="donate-form" data-donate aria-labelledby="donate-title">
+        <p class="eyebrow">Donate</p>
+        <h1 id="donate-title">Donate to Create Lasting Change</h1>
+        <noscript><p>This form needs JavaScript, which is turned off in your browser.</p></noscript>
+        <fieldset disabled>
+          <fieldset class="amounts">
+            <legend class="eyebrow">Select Amount</legend>
+            {amounts.map((amount) => (
+              <label><input type="radio" name="amount" value={amount} checked={amount === 10000} /> <span>N {amount.toLocaleString('en-NG')}</span></label>
+            ))}
+          </fieldset>
+          <p class="other-amount">
+            <label class="eyebrow" for="other">Other Amount</label>
+            <input id="other" name="other" inputmode="numeric" placeholder="N Others" />
+          </p>
+          <div class="donate-end">
+            <fieldset class="frequency">
+              <legend class="visually-hidden">How often</legend>
+              <label><input type="radio" name="frequency" value="once" checked /> Onetime</label>
+              <label><input type="radio" name="frequency" value="monthly" /> Monthly</label>
+            </fieldset>
+            <button class="button" type="submit">Submit donation</button>
+          </div>
+        </fieldset>
+        <p role="status"></p>
+      </form>
+    </div></div>
+  </section>
 
-  <section class="wrap section">
-    <div class="call">
-      <h2>How To Give</h2>
-      {bank.accountNumber ? (
+  {bank.accountNumber && (
+    <section class="wrap section">
+      <div class="call">
+        <h2>Give By Bank Transfer</h2>
         <dl class="bank">
           <div><dt>Bank</dt><dd>{bank.name}</dd></div>
           <div><dt>Account name</dt><dd>{bank.accountName}</dd></div>
           <div><dt>Account number</dt><dd>{bank.accountNumber}</dd></div>
         </dl>
-      ) : <p>Online donations are not open yet. Contact us if you would like to give now.</p>}
-      <p><a class="button" href="/contact">Contact us<span class="visually-hidden"> about giving</span></a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section split why">
+    <div>
+      <h2>Why Your Donation Matters</h2>
+      <p class="lead lead-regular">In Nigeria, millions face barriers to access, dignity, and opportunity.<br />Your donation helps remove these barriers by funding inclusive programs, advocacy, and direct support.</p>
+    </div>
+    <div>
+      <div class="tabs"><h3>Overview</h3><a href="#achieves">Impact</a></div>
+      <p class="lead lead-regular">Your support empowers inclusive solutions and protects rights across Nigeria.</p>
     </div>
   </section>
 
-  <section class="wrap section">
-    <h2>Why Your Donation Matters</h2>
-    <p class="lead">In Nigeria, millions face barriers to access, dignity, and opportunity. Your donation helps remove these barriers by funding inclusive programs, advocacy, and direct support.</p>
-  </section>
-
-  <section class="wrap section split">
+  <section class="wrap split achieves" id="achieves">
     <div>
       <h2>What Your Support Achieves</h2>
-      <ul class="ticks">{achieves.map((item) => <li>{item}</li>)}</ul>
+      <Ticks items={achieves} />
     </div>
-    <Photo src={jar} alt="A glass jar of coins with a handwritten label that says Charity" class="photo-small" />
+    <Photo src={jar} alt="A glass jar of coins with a handwritten label that says Charity" class="photo-jar" />
   </section>
 </Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-donate]')!;
+  const other = form.querySelector<HTMLInputElement>('#other')!;
+  const status = form.querySelector<HTMLElement>('[role=status]')!;
+  form.querySelector('fieldset')!.disabled = false;
+  // An amount is either picked or typed, never both.
+  other.addEventListener('input', () => {
+    if (other.value) form.querySelectorAll<HTMLInputElement>('[name=amount]').forEach((radio) => { radio.checked = false; });
+  });
+  form.addEventListener('change', (event) => {
+    if ((event.target as HTMLInputElement).name === 'amount') other.value = '';
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    status.textContent = 'Online donations are not open yet. Nothing was charged.';
+  });
+</script>

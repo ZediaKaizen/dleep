@@ -15,14 +15,14 @@ for (const path of pages) {
       await expect(page.locator('h1')).toHaveCount(1);
       expect(await overflow(page)).toBeLessThanOrEqual(0);
       expect(await violations(page)).toEqual([]);
-      for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Larger text' }).click();
+      for (let i = 0; i < 3; i++) await page.locator('header').getByRole('button', { name: 'Larger text' }).click();
       expect(await overflow(page)).toBeLessThanOrEqual(0);
     });
   }
 
   test(`${path} passes axe in high contrast`, async ({ page }) => {
     await page.goto(path);
-    await page.getByRole('switch', { name: 'High contrast' }).click();
+    await page.locator('header').getByRole('switch', { name: 'High contrast' }).click();
     expect(await violations(page)).toEqual([]);
   });
 
@@ -55,6 +55,16 @@ for (const [path, button] of [['/contact', 'Send message'], ['/stories', 'Submit
   });
 }
 
+test('the donation form takes one amount and says nothing was charged', async ({ page }) => {
+  await page.goto('/donate');
+  await expect(page.getByRole('radio', { name: '10,000' })).toBeChecked();
+  expect(await violations(page)).toEqual([]);
+  await page.getByLabel('Other Amount').fill('7500');
+  await expect(page.getByRole('radio', { name: '10,000' })).not.toBeChecked();
+  await page.getByRole('button', { name: 'Submit donation' }).click();
+  await expect(page.locator('main').getByRole('status')).toContainText('Nothing was charged');
+});
+
 test('a complete form says plainly that nothing was sent', async ({ page }) => {
   await page.goto('/contact');
   const form = page.locator('[data-form]');
@@ -70,7 +80,7 @@ test('a complete form says plainly that nothing was sent', async ({ page }) => {
 test('a story cannot be submitted without consent', async ({ page }) => {
   await page.goto('/stories');
   const form = page.locator('[data-form]');
-  for (const label of ['First name', 'Last name', 'Story title', 'Your story']) await form.getByLabel(label).fill('Example');
+  for (const label of ['First name', 'Last name', 'Story title', 'Share Your Story']) await form.getByLabel(label).fill('Example');
   await form.getByLabel('Email address').fill('ada@example.com');
   await form.getByLabel('Story category').selectOption('Other');
   await form.getByRole('button', { name: 'Submit story' }).click();

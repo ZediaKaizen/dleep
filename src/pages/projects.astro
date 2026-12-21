@@ -2,24 +2,29 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import background from '../assets/contact-background.jpg';
 import Photo from '../components/Photo.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Projects" description="Projects Dleep is running to support communities in Nigeria.">
+<Base title="Project" description="Projects Dleep is running to support communities in Nigeria.">
   <PageHero
     eyebrow="Our Projects"
-    title="Explore Initiatives and Programs"
+    title="Explore Initiatives & Programs"
     lead="We are implementing projects to support communities and create meaningful impact."
+    background={background}
+    height={555}
+    top={100}
+    leadWidth={716}
   />
-  <section class="wrap section" aria-labelledby="project-list">
+  <section class="wrap section projects" aria-labelledby="project-list">
     <h2 id="project-list" class="visually-hidden">Project list</h2>
-    <ul class="panels photo-panels">
+    <ul class="project-cards">
       {projects.map(({ data }) => (
         <li>
-          <Photo alt={data.title} />
+          <Photo src={data.photo} alt="" />
           <h3>{data.title}</h3>
           <p>{data.summary}</p>
-          <p><strong>Location:</strong> {data.location}</p>
+          <p class="location">Location: {data.location}</p>
         </li>
       ))}
     </ul>

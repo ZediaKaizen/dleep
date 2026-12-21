@@ -1,13 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import hero from '../assets/home-hero.png';
-import mission from '../assets/home-mission.png';
-import story from '../assets/home-story.png';
+import hero from '../assets/home-hero.webp';
+import heroWide from '../assets/home-hero-wide.jpg';
+import mission from '../assets/home-mission.jpg';
+import story from '../assets/home-story.jpg';
+import Stars from '../components/Stars.astro';
 import { figures, quotes, services } from '../data/home';
+
+const highFive = 'Two women sharing a high five in an office, one of them using a wheelchair';
 ---
 <Base>
-  <section class="wrap hero">
+  <section class="wrap home-hero">
     <div>
       <p class="eyebrow">Together we build dignity</p>
       <h1>Empowering a Barrier-Free Nigeria.</h1>
@@ -17,28 +22,29 @@ import { figures, quotes, services } from '../data/home';
         <a class="button button-outline" href="/donate">Donate</a>
       </p>
     </div>
-    <Photo src={hero} eager class="photo-cutout" alt="Two women sharing a high five in an office, one of them using a wheelchair" />
+    <Image src={hero} widths={[732, hero.width]} sizes="732px" class="hero-photo" alt={highFive} />
   </section>
 
   <section class="wrap" aria-label="Our impact in figures">
-    <dl class="figures">
-      {figures.map(({ value, label }) => (
-        <div><dt>{label}</dt><dd>{value}</dd></div>
+    <ul class="figures">
+      {figures.map(({ value, label, icon }) => (
+        <li><Image src={icon} alt="" /><strong>{value}</strong> <span>{label}</span></li>
       ))}
-    </dl>
+    </ul>
+    <Photo src={heroWide} class="photo-wide" alt={highFive} />
   </section>
 
-  <section class="wrap section split">
-    <Photo src={mission} class="photo-cutout" alt="A smiling young woman with her hands on the shoulder and arm of an older woman who uses a wheelchair" />
+  <section class="wrap section split mission">
+    <Photo src={mission} class="photo-mission" alt="A smiling young woman with her arm around an older woman who uses a wheelchair" />
     <div>
       <p class="eyebrow">Mission</p>
       <h2>Breaking Barriers, Building Inclusion</h2>
-      <p class="lead">Promote the rights of people with disabilities through law, advocacy and education.</p>
-      <p><a class="button" href="/about">Learn more<span class="visually-hidden"> about our mission</span></a></p>
+      <p class="lead">Promote the rights of people with disabilities through law, advocacy and education</p>
+      <p class="button-row"><a class="button" href="/about">Learn more<span class="visually-hidden"> about our mission</span></a></p>
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="services">
+  <section class="wrap" aria-labelledby="services">
     <h2 id="services" class="visually-hidden">What we do</h2>
     <ul class="cards">
       {services.map(({ title, text }) => (
@@ -49,18 +55,25 @@ import { figures, quotes, services } from '../data/home';
 
   <section class="stories">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Featured Stories</p>
-          <h2>A Real Nigerian’s Journey</h2>
-          <p class="lead">Meet Ada, a Nigerian advocate breaking barriers and changing lives. “I regained my voice through disability rights work. Now I empower others to do the same.”</p>
-          <p><a class="button" href="/stories">Read more<span class="visually-hidden"> stories</span></a></p>
-        </div>
-        <Photo src={story} alt="An older woman in glasses smiling up at a younger woman who has her arms around her" />
+      <div class="stories-text">
+        <p class="eyebrow">Featured Stories</p>
+        <h2>A Real Nigerian’s Journey</h2>
+        <p class="lead">Meet Ada, a Nigerian advocate breaking barriers &amp; changing lives. “I regained my voice through disability rights work.<br />Now I empower others to do the same.”</p>
+        <p class="button-row"><a class="button" href="/stories">Read more<span class="visually-hidden"> stories</span></a></p>
       </div>
+    </div>
+    <Image src={story} widths={[800, 1536]} sizes="100vw" class="stories-photo" alt="An older woman in glasses smiling up at a younger woman who has her arms around her" />
+    <div class="wrap">
       <ul class="quotes">
-        {quotes.map(({ name, text }) => (
-          <li><h3>{name}</h3><blockquote>{text}</blockquote></li>
+        {quotes.map(({ name, text, photo }) => (
+          <li>
+            <Image src={photo} alt="" />
+            <div>
+              <h3>{name}</h3>
+              <Stars />
+              <blockquote>{text}</blockquote>
+            </div>
+          </li>
         ))}
       </ul>
     </div>

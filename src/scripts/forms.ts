@@ -26,6 +26,12 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-form]')) {
     // Clear a mistake as soon as it is fixed, but never flag one while someone is still typing.
     controlFor(error).addEventListener('input', () => { if (error.textContent) check(error); });
   }
+  // The picture box hides the browser's own file control, so show what was picked.
+  const fileName = form.querySelector<HTMLElement>('[data-file-name]');
+  form.querySelector<HTMLInputElement>('[type=file]')?.addEventListener('change', (event) => {
+    const [file] = (event.target as HTMLInputElement).files ?? [];
+    fileName!.textContent = file ? `Chosen: ${file.name}` : 'No picture chosen.';
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     status.textContent = '';

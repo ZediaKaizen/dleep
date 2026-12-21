@@ -5,13 +5,15 @@ interface Props {
   type?: 'text' | 'email' | 'tel' | 'file' | 'textarea' | 'select';
   options?: string[];
   hint?: string;
+  /** Example text, or the first line of a list of options. */
+  placeholder?: string;
   required?: boolean;
   autocomplete?: string;
   accept?: string;
   /** Take the full width of the form. */
   wide?: boolean;
 }
-const { label, name, type = 'text', options = [], hint, required = false, autocomplete, accept, wide = false } = Astro.props;
+const { label, name, type = 'text', options = [], hint, placeholder, required = false, autocomplete, accept, wide = false } = Astro.props;
 const hintId = hint && `${name}-hint`;
 const errorId = `${name}-error`;
 const common = { id: name, name, required, 'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') };
@@ -19,12 +21,12 @@ const common = { id: name, name, required, 'aria-describedby': [hintId, errorId]
 <div class:list={['field', { wide }]}>
   <label for={name}>{label}{!required && <span class="optional"> (optional)</span>}</label>
   {hint && <p class="hint" id={hintId}>{hint}</p>}
-  {type === 'textarea' ? <textarea {...common} rows="6"></textarea>
+  {type === 'textarea' ? <textarea {...common} rows="6" placeholder={placeholder}></textarea>
     : type === 'select' ? (
       <select {...common}>
-        <option value="">Choose one</option>
+        <option value="">{placeholder}</option>
         {options.map((option) => <option>{option}</option>)}
       </select>
-    ) : <input {...common} type={type} autocomplete={autocomplete} accept={accept} />}
+    ) : <input {...common} type={type} placeholder={placeholder} autocomplete={autocomplete} accept={accept} />}
   <p class="error" id={errorId} data-error-for={name}></p>
 </div>

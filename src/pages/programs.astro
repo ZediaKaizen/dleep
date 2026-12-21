@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
+import Ticks from '../components/Ticks.astro';
+import issue from '../assets/programs-issue.jpg';
+import law from '../assets/programs-law.jpg';
 import { lawPoints, rights } from '../data/programs';
 ---
 <Base title="Programs" description="The rights of children with disabilities under Anambra State and federal law.">
@@ -9,30 +12,33 @@ import { lawPoints, rights } from '../data/programs';
     eyebrow="Our Programs"
     title="Protecting the rights and dignity of children with disabilities under Anambra State Law"
     lead="Every child matters. Every child deserves equal rights, equal opportunities, and a future full of possibilities, including children with disabilities."
+    height={690}
+    top={78}
+    titleWidth={682}
   />
 
-  <section class="wrap section split">
+  <section class="wrap section split issue">
     <div>
       <h2 class="eyebrow">The Issue</h2>
       <p>Recently, our state joined the rest of the country to commemorate Children’s Day. Although the celebration and activities appear overshadowed by the concerns of our little ones in captivity in the hands of the school abductors. We continue to pray for their safe return to their families and their loved ones.</p>
       <p>Today, permit me to bring your attention to the plight of children with disabilities and our State effort to protect their interests, humanity, justice, equality, and inclusion: the rights of children with disabilities.</p>
       <p>A child with a disability is first and foremost a child, deserving of love, respect, education, protection, healthcare, and equal opportunities. Disability should never be a reason for discrimination, exclusion, abuse, or neglect.</p>
     </div>
-    <Photo alt="a smiling man in dark glasses and a green patterned suit" />
+    <Photo src={issue} class="photo-tall" alt="A smiling man in dark glasses and a green and purple patterned suit" />
   </section>
 
-  <section class="wrap" aria-labelledby="rights">
+  <section class="wrap section" aria-labelledby="rights">
     <h2 id="rights" class="visually-hidden">The rights of children with disabilities</h2>
-    <ul class="panels">
+    <ul class="rights">
       {rights.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
     </ul>
   </section>
 
-  <section class="wrap section split">
+  <section class="wrap section split law">
     <div>
       <h2>Discrimination Against Persons with Disabilities (Prohibition) Act, 2018</h2>
-      <ul class="ticks">{lawPoints.map((point) => <li>{point}</li>)}</ul>
+      <Ticks items={lawPoints} />
     </div>
-    <Photo alt="a judge’s gavel beside an open book" />
+    <Photo src={law} class="photo-law" alt="A judge’s gavel in front of an open book" />
   </section>
 </Base>

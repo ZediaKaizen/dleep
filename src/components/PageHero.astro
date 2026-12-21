@@ -1,23 +1,44 @@
 ---
+import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import Photo from './Photo.astro';
+import texture from '../assets/texture.jpg';
 
 interface Props {
   eyebrow: string;
   title: string;
   lead: string;
+  /** Sits to the right of the text. A cutout has no background of its own. */
   photo?: { src: ImageMetadata; alt: string; cutout?: boolean };
+  /** Fills the whole band behind the text. */
+  background?: ImageMetadata;
+  /** Describe the background only when it shows people; it then moves below the text on small screens. */
+  backgroundAlt?: string;
+  /** Measurements in pixels from the 1440px design. */
+  height: number;
+  top?: number;
+  titleWidth?: number;
+  leadWidth?: number;
+  /** No white gap under the menu. */
+  flush?: boolean;
 }
-const { eyebrow, title, lead, photo } = Astro.props;
+const {
+  eyebrow, title, lead, photo, background = texture, backgroundAlt = '',
+  height, top = 60, titleWidth = 649, leadWidth = 682, flush = false,
+} = Astro.props;
+const rem = (px: number) => `${px / 16}rem`;
+const sizes = `--height:${rem(height)};--top:${rem(top)};--title-width:${rem(titleWidth)};--lead-width:${rem(leadWidth)}`;
 ---
-<div class="page-hero">
-  <section class:list={['wrap', 'hero', { 'hero-text': !photo }]}>
+<div class:list={['page-hero', { flush, people: backgroundAlt, 'has-side': photo }]} style={sizes}>
+  <Image src={background} alt={backgroundAlt} widths={[background.width]} loading="eager" class="backdrop" />
+  <section class="wrap">
     <div>
       <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
       <slot />
     </div>
-    {photo && <Photo src={photo.src} alt={photo.alt} eager class={photo.cutout ? 'photo-cutout' : undefined} />}
+    {photo && (
+      <Image src={photo.src} alt={photo.alt} loading="eager" class:list={['hero-side', photo.cutout ? 'hero-cutout' : 'hero-photo-side']} />
+    )}
   </section>
 </div>

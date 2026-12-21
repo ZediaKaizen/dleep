@@ -14,19 +14,21 @@ function load(): Settings {
 }
 
 const settings = load();
-const larger = document.querySelector<HTMLButtonElement>('[data-larger]')!;
-const smaller = document.querySelector<HTMLButtonElement>('[data-smaller]')!;
-const contrast = document.querySelector<HTMLButtonElement>('[data-contrast-switch]')!;
+const all = (selector: string) => [...document.querySelectorAll<HTMLButtonElement>(selector)];
+// The header and the footer each have a set of tools, and both sets stay in step.
+const larger = all('[data-larger]');
+const smaller = all('[data-smaller]');
+const contrast = all('[data-contrast-switch]');
 const sizeStatus = document.querySelector<HTMLElement>('[data-size-status]')!;
 
 function apply() {
   // Percentages respect a larger default set in the visitor's own browser.
   root.style.fontSize = settings.size ? `${(SIZES[settings.size] / 16) * 100}%` : '';
   root.toggleAttribute('data-high-contrast', settings.contrast);
-  contrast.setAttribute('aria-checked', String(settings.contrast));
+  for (const el of contrast) el.setAttribute('aria-checked', String(settings.contrast));
   // aria-disabled keeps keyboard focus on the button at either end of the range.
-  larger.setAttribute('aria-disabled', String(settings.size === SIZES.length - 1));
-  smaller.setAttribute('aria-disabled', String(settings.size === 0));
+  for (const el of larger) el.setAttribute('aria-disabled', String(settings.size === SIZES.length - 1));
+  for (const el of smaller) el.setAttribute('aria-disabled', String(settings.size === 0));
 }
 
 function save() {
@@ -44,29 +46,29 @@ function resize(step: number) {
   sizeStatus.textContent = `Text size ${settings.size + 1} of ${SIZES.length}`;
 }
 
-larger.addEventListener('click', () => resize(1));
-smaller.addEventListener('click', () => resize(-1));
-contrast.addEventListener('click', () => {
-  settings.contrast = !settings.contrast;
-  save();
-});
+for (const el of larger) el.addEventListener('click', () => resize(1));
+for (const el of smaller) el.addEventListener('click', () => resize(-1));
+for (const el of contrast) {
+  el.addEventListener('click', () => {
+    settings.contrast = !settings.contrast;
+    save();
+  });
+}
 apply();
 
-const reader = document.querySelector<HTMLButtonElement>('[data-read-aloud]')!;
 if ('speechSynthesis' in window) {
-  const label = reader.querySelector('span')!;
+  const readers = all('[data-read-aloud]');
   let reading = false;
   const setReading = (on: boolean) => {
     reading = on;
-    label.textContent = on ? 'Stop reading' : 'Read aloud';
+    for (const el of readers) el.setAttribute('aria-checked', String(on));
   };
-  reader.hidden = false;
-  reader.addEventListener('click', () => {
+  const toggle = () => {
     speechSynthesis.cancel();
     if (reading) return setReading(false);
     // Short pieces, because some browsers stop partway through long speech.
     const parts = [...document.querySelectorAll<HTMLElement>('main :is(h1, h2, h3, p, li, dt, dd, blockquote)')]
-      .filter((el) => !el.closest('[aria-hidden]') && !el.querySelector('h2, h3, p, li, blockquote'))
+      .filter((el) => !el.closest('[aria-hidden], [hidden]') && !el.querySelector('h2, h3, p, li, blockquote'))
       .map((el) => (el.textContent ?? '').replace(/\s+/g, ' ').trim())
       .filter(Boolean);
     setReading(true);
@@ -76,7 +78,11 @@ if ('speechSynthesis' in window) {
       if (i === parts.length - 1) speech.onend = () => setReading(false);
       speechSynthesis.speak(speech);
     });
-  });
+  };
+  for (const el of readers) {
+    el.hidden = false;
+    el.addEventListener('click', toggle);
+  }
   window.addEventListener('pagehide', () => speechSynthesis.cancel());
 }
 

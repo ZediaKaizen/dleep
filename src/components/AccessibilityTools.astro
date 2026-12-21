@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  label: string;
+}
+const { id, label } = Astro.props;
+---
+<div class="tools" id={id} role="group" aria-label={label} tabindex="-1">
+  <span class="tool">
+    <span aria-hidden="true">Font Resize</span>
+    <span class="sizes">
+      <button type="button" class="size" data-larger aria-label="A+ Larger text">A+</button>
+      <button type="button" class="size" data-smaller aria-label="A- Smaller text">A-</button>
+    </span>
+  </span>
+  <button type="button" class="tool switch" role="switch" aria-checked="false" data-contrast-switch>
+    High Contrast <i aria-hidden="true"></i>
+  </button>
+  <button type="button" class="tool switch" role="switch" aria-checked="false" data-read-aloud hidden>
+    <span>Screen Reader<span class="visually-hidden">: read this page aloud</span></span> <i aria-hidden="true"></i>
+  </button>
+</div>
