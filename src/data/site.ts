@@ -6,6 +6,8 @@ export const site = {
     'Dleep promotes the rights of people with disabilities in Nigeria through law, advocacy and education.',
   /** Leave a value empty until the real one is supplied. */
   contact: { phone: '', email: '', address: 'FCT Abuja, Nigeria' },
+  /** Where the map on the Contact page points. A full street address works too. */
+  mapPlace: 'Awka, Anambra State, Nigeria',
   /** Shown on the Donate page once the account number is filled in. */
   bank: { name: '', accountName: '', accountNumber: '' },
 };
