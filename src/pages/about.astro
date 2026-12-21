@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import hero from '../assets/about-hero.jpg';
+import story from '../assets/about-story.jpg';
+
+const beliefs = [
+  { title: 'Mission', text: 'Our mission is to promote the rights of people with disabilities through law, advocacy and education.' },
+  { title: 'Vision', text: 'Our vision is a society where people with disabilities enjoy equal opportunities and rights.' },
+  { title: 'Core Values', text: 'We value accessibility, equality, and dignity for all people with disabilities.' },
+];
+/** Fill in real names, roles and photos, with each person's agreement, before launch. */
+const team = Array.from({ length: 3 }, () => ({ name: 'Name to come', role: 'Role to come' }));
+---
+<Base title="About Us" description="Who Dleep is: our story, mission, vision and values.">
+  <PageHero
+    eyebrow="Who We Are"
+    title="Empowering Communities, Driving Change"
+    lead="We are a leading organisation committed to change and empowering communities across Nigeria."
+    photo={{ src: hero, alt: 'A woman using a wheelchair laughs with a friend who leans over her shoulder' }}
+  >
+    <p class="button-row"><a class="button" href="/contact">Contact us</a></p>
+  </PageHero>
+
+  <section class="wrap section split">
+    <div>
+      <p class="eyebrow">Our Story</p>
+      <h2>Building a Brighter Nigeria, Together</h2>
+      <p class="lead">We started with a vision: to empower communities and drive change across Nigeria.</p>
+      <p>Today, we’re a team of passionate individuals working to make a lasting impact through innovative solutions, partnerships, and inclusivity.</p>
+    </div>
+    <Photo src={story} alt="A woman and a man reach out their hands together while he tries a virtual reality headset" />
+  </section>
+
+  <section class="wrap" aria-label="Mission, vision and values">
+    <ul class="panels panels-3">
+      {beliefs.map(({ title, text }) => <li><h2 class="h3">{title}</h2><p>{text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <p class="eyebrow">Meet our Team</p>
+    <h2>Leadership Profile</h2>
+    <ul class="panels panels-3 centred">
+      {team.map(({ name, role }) => <li><h3>{name}</h3><p>{role}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <p class="eyebrow">Partners</p>
+    <h2>Who We Work With</h2>
+    <p class="lead">Partner names and logos to come.</p>
+    <p><a class="button button-outline" href="/get-involved">Partner with us</a></p>
+  </section>
+</Base>

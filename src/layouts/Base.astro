@@ -24,7 +24,7 @@ const { title, description = site.description } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>
-    {site.preview && <p class="preview">Preview: photos, figures, names and quotes are placeholders.</p>}
+    {site.preview && <aside class="preview" aria-label="Preview notice">Preview: photos, figures, names, quotes, stories, projects and events are placeholders, and forms do not send yet.</aside>}
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <Footer />

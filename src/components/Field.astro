@@ -1,0 +1,30 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  type?: 'text' | 'email' | 'tel' | 'file' | 'textarea' | 'select';
+  options?: string[];
+  hint?: string;
+  required?: boolean;
+  autocomplete?: string;
+  accept?: string;
+  /** Take the full width of the form. */
+  wide?: boolean;
+}
+const { label, name, type = 'text', options = [], hint, required = false, autocomplete, accept, wide = false } = Astro.props;
+const hintId = hint && `${name}-hint`;
+const errorId = `${name}-error`;
+const common = { id: name, name, required, 'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') };
+---
+<div class:list={['field', { wide }]}>
+  <label for={name}>{label}{!required && <span class="optional"> (optional)</span>}</label>
+  {hint && <p class="hint" id={hintId}>{hint}</p>}
+  {type === 'textarea' ? <textarea {...common} rows="6"></textarea>
+    : type === 'select' ? (
+      <select {...common}>
+        <option value="">Choose one</option>
+        {options.map((option) => <option>{option}</option>)}
+      </select>
+    ) : <input {...common} type={type} autocomplete={autocomplete} accept={accept} />}
+  <p class="error" id={errorId} data-error-for={name}></p>
+</div>
