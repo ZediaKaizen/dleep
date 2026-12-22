@@ -1,0 +1,18 @@
+---
+import Photo from './Photo.astro';
+import Ticks from './Ticks.astro';
+import jar from '../assets/donate-jar.jpg';
+const achieves = [
+  'Legal advocacy for disability rights',
+  'Community empowerment programs',
+  'Accessibility education & policy engagement',
+  'Support for vulnerable individuals education & policy engagement',
+];
+---
+<section class="wrap split achieves" id="achieves">
+  <div>
+    <h2>What Your Support Achieves</h2>
+    <Ticks items={achieves} />
+  </div>
+  <Photo src={jar} alt="A glass jar of coins with a handwritten label that says Charity" class="photo-jar" />
+</section>

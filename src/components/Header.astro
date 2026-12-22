@@ -11,7 +11,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <span class="visually-hidden" aria-live="polite" data-size-status></span>
     <div class="actions">
       <a class="join" href="/get-involved">Join</a>
-      <a class="button" href="/donate">Donate</a>
+      {/* The design swaps this button on the page that already has the donation form. */}
+      {path === '/support-us' ? <a class="button" href="/contact">Contact us</a> : <a class="button" href="/donate">Donate</a>}
     </div>
   </div>
   <div class="menu-bar">

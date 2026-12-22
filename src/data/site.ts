@@ -18,6 +18,7 @@ export const menu = [
   { href: '/programs', label: 'Programs' },
   { href: '/projects', label: 'Project' },
   { href: '/stories', label: 'Stories' },
+  { href: '/support-us', label: 'Support Us' },
   { href: '/contact', label: 'Contact Us' },
 ];
 
