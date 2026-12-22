@@ -11,17 +11,14 @@ import partner2 from '../assets/partner-2.png';
 import partner3 from '../assets/partner-3.png';
 import partner4 from '../assets/partner-4.png';
 import partner5 from '../assets/partner-5.png';
+import { sampleProfile } from '../data/team';
 
 const beliefs = [
   { title: 'Mission', text: 'Our mission is to promote the rights of people with disabilities through law, advocacy, and education. We work to ensure that laws and policies are enacted and enforced to protect the rights of people with disabilities, and to empower them to live independently and participate fully in their communities.' },
   { title: 'Vision', text: 'Our vision is a society where people with disabilities enjoy equal opportunities, rights, and freedoms. A society where disability is recognized as a natural part of human diversity, and where everyone can contribute their unique talents and abilities.' },
   { title: 'Core Values', text: 'We value accessibility, equality, and dignity for all people with disabilities. We believe that everyone deserves to be treated with respect and dignity, and that disability rights are human rights.' },
 ];
-/** Sample profile from the design. Replace with real people, with their agreement, before launch. */
-const team = Array.from({ length: 3 }, () => ({
-  name: 'Fatima Usman',
-  text: 'Their inclusive programs changed my life! Grateful for the support.',
-}));
+const team = Array.from({ length: 3 }, () => sampleProfile);
 /** Sample logos from the design. Replace with confirmed partners before launch. */
 const partners = [partner1, partner2, partner3, partner4, partner5];
 ---

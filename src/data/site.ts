@@ -15,6 +15,7 @@ export const site = {
 export const menu = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
+  { href: '/our-story', label: 'Our Story' },
   { href: '/programs', label: 'Programs' },
   { href: '/projects', label: 'Project' },
   { href: '/stories', label: 'Stories' },

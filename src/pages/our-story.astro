@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import hero from '../assets/our-story-hero.jpg';
+import story from '../assets/home-mission.jpg';
+import person from '../assets/person-1.jpg';
+import partner1 from '../assets/partner-1.png';
+import partner5 from '../assets/partner-5.png';
+import partner6 from '../assets/partner-6.png';
+import { sampleProfile } from '../data/team';
+
+const beliefs = [
+  { title: 'Mission', text: 'Our mission is to promote the rights of people with disabilities through law, advocacy, and education.' },
+  { title: 'Vision', text: 'Our vision is a society where people with disabilities enjoy equal opportunities, rights, and freedoms.' },
+  { title: 'Core Values', text: 'We value accessibility, equality, and dignity for all people with disabilities.' },
+];
+const team = Array.from({ length: 4 }, () => sampleProfile);
+/** Sample logos from the design. Replace with confirmed partners before launch. */
+const partners = [partner1, partner6, partner5];
+---
+<Base title="Our Story" description="Meet Ada, and read how Dleep began, what we believe and who leads us.">
+  <section class="wrap split journey">
+    <div>
+      <p class="eyebrow">About Us</p>
+      <h1>A Real Nigerian’s Journey</h1>
+      <p class="lead">Meet Ada, a Nigerian advocate breaking barriers &amp; changing lives. “I regained my voice through disability rights work. Now I empower others to do the same.”</p>
+      <p class="button-row"><a class="button" href="/stories">Read more<span class="visually-hidden"> stories</span></a></p>
+    </div>
+    <Photo src={hero} eager class="photo-journey" alt="A smiling man in a wheelchair watches a girl in a bright patterned dress write in a notebook in a park" />
+  </section>
+
+  <section class="wrap split beginning">
+    <Photo src={story} class="photo-round" alt="A smiling young woman with her arm around an older woman who uses a wheelchair" />
+    <div>
+      <p class="eyebrow">Our Story</p>
+      <h2>Building a Brighter Nigeria, Together</h2>
+      <p class="lead">We started with a vision: to empower communities and drive change across Nigeria. Today, we’re a team of passionate individuals working to make a lasting impact through innovative solutions, partnerships, and inclusivity.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Mission, vision and values">
+    <ul class="belief-columns">
+      {beliefs.map(({ title, text }) => <li><h2>{title}</h2><p>{text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="band band-green"><div class="wrap">
+    <p class="eyebrow">Meet our Team</p>
+    <h2>Leadership Profile</h2>
+    <ul class="team team-four">
+      {team.map(({ name, text }) => <li><Image src={person} alt="" /><h3>{name}</h3><p>{text}</p></li>)}
+    </ul>
+  </div></section>
+
+  <section class="wrap" aria-labelledby="partners">
+    <h2 id="partners" class="visually-hidden">Partners</h2>
+    <ul class="partners partners-three">
+      {partners.map((logo, i) => <li><Image src={logo} alt={`Sample partner logo ${i + 1}`} /></li>)}
+    </ul>
+  </section>
+</Base>
