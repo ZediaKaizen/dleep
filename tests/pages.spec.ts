@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/about', '/programs', '/projects', '/stories', '/contact', '/get-involved', '/donate'];
+const pages = ['/about', '/programs', '/projects', '/stories', '/contact', '/get-involved', '/donate', '/support-us'];
 const violations = async (page: Page) =>
   (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()).violations;
 const overflow = (page: Page) =>
@@ -56,14 +56,25 @@ for (const [path, button] of [['/contact', 'Send message'], ['/stories', 'Submit
   });
 }
 
-test('the donation form takes one amount and says nothing was charged', async ({ page }) => {
-  await page.goto('/donate');
-  await expect(page.getByRole('radio', { name: '10,000' })).toBeChecked();
-  expect(await violations(page)).toEqual([]);
-  await page.getByLabel('Other Amount').fill('7500');
-  await expect(page.getByRole('radio', { name: '10,000' })).not.toBeChecked();
-  await page.getByRole('button', { name: 'Submit donation' }).click();
-  await expect(page.locator('main').getByRole('status')).toContainText('Nothing was charged');
+for (const path of ['/donate', '/support-us']) {
+  test(`the ${path} form takes one amount and says nothing was charged`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('radio', { name: '10,000' })).toBeChecked();
+    expect(await violations(page)).toEqual([]);
+    await page.getByLabel('Other Amount').fill('7500');
+    await expect(page.getByRole('radio', { name: '10,000' })).not.toBeChecked();
+    await page.getByRole('button', { name: 'Submit donation' }).click();
+    await expect(page.locator('main').getByRole('status')).toContainText('Nothing was charged');
+  });
+}
+
+test('the menu links to Support Us and the Donate button still opens the original page', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('header').getByRole('link', { name: 'Donate' })).toHaveAttribute('href', '/donate');
+  const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Support Us' });
+  await link.click();
+  await expect(page).toHaveURL(/\/support-us\/?$/);
+  await expect(link).toHaveAttribute('aria-current', 'page');
 });
 
 test('the contact map points to Awka', async ({ page }) => {

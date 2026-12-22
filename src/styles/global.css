@@ -161,6 +161,11 @@ main > :last-child { margin-bottom: var(--gap); }
   .menu-row { gap: 0.5rem 2.5rem; }
   #main-menu a { font-size: 1.25rem; }
 }
+@media (max-width: 64em) {
+  .menu-row { column-gap: 1.75rem; }
+  #main-menu ul { column-gap: 0.75rem; }
+  #main-menu a { font-size: 1.125rem; }
+}
 @media (max-width: 56em) {
   .js .menu-button { display: flex; }
   .menu-bar { border-inline: 0; border-width: 1px; }
@@ -457,6 +462,18 @@ main > :last-child { margin-bottom: var(--gap); }
 .frequency label { display: flex; align-items: center; gap: 1rem; font-size: var(--eyebrow); font-weight: 700; letter-spacing: 0.04em; line-height: 1; }
 .frequency input { width: 2.5rem; height: 2.5rem; margin: 0; accent-color: var(--green); }
 .why { padding-bottom: var(--step); border-bottom: 1px solid var(--ink); }
+/* Support Us page: the form sits on the left, with the submit button on its own row. */
+@media (min-width: 56em) {
+  .donate-side .donate-frame { width: min(100%, 45.5rem); }
+  .donate-side .donate-form h1 { max-width: 28.75rem; }
+  .donate-side .amounts { column-gap: 1.75rem; }
+  .donate-side .donate-end { margin-top: var(--step); }
+  .donate-side .donate-end .button { margin-top: 2.25rem; }
+  .donate-side .amounts :checked + span::after { right: 0.375rem; font-size: 1.25rem; }
+  .donate-side .frequency { flex-basis: 100%; }
+}
+.why-centred { margin-top: var(--gap); padding-bottom: var(--gap); border-bottom: 1px solid var(--ink); text-align: center; }
+.why-centred + .achieves { margin-top: var(--gap); }
 .tabs { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: var(--lead); font-weight: 700; letter-spacing: 0.04em; line-height: 1.1; }
 .tabs h3 { padding-bottom: 0.6rem; border-bottom: 2px solid var(--green); font: inherit; color: var(--green); -webkit-text-stroke: 0.025em; }
 .tabs a { margin-right: 1.1875rem; padding-bottom: 0.6rem; text-decoration: none; }
@@ -477,6 +494,10 @@ main > :last-child { margin-bottom: var(--gap); }
   .why { margin-top: 3.875rem; padding-bottom: 4.6875rem; }
   .tabs { padding-top: 0.6875rem; }
   main > .achieves:last-child { margin-bottom: 5rem; }
+  .donate-side .donate-frame { min-height: 63.5625rem; }
+  .donate-side .donate-form { min-height: 58.5625rem; }
+  .why-centred { margin-top: 4.8125rem; padding-bottom: 8.125rem; }
+  main > .why-centred + .achieves:last-child { margin-bottom: 11.25rem; }
 }
 
 .form { padding: 1.5rem 20px; border-radius: 1rem; box-shadow: var(--form-shadow); scroll-margin-top: 1rem; }
